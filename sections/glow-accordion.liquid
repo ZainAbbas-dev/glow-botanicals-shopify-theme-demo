@@ -1,0 +1,79 @@
+{%- if product.metafields.custom.key_ingredients != blank or product.metafields.custom.how_to_use != blank -%}
+  <div class="custom-ingredients-wrapper" style="padding: 4rem 2rem; background-color: var(--color-base-background-1);">
+    <div class="page-width" style="max-width: 600px; margin: 0 auto;">
+      <h2 class="h3" style="text-align: center; margin-bottom: 2rem;">Ingredients & Benefits</h2>
+      
+      <div class="custom-accordion-container">
+        {%- if product.metafields.custom.key_ingredients != blank -%}
+          <details class="glow-accordion">
+            <summary>
+              Key Ingredients <span class="accordion-icon">+</span>
+            </summary>
+            <div class="accordion-content">
+              {{ product.metafields.custom.key_ingredients | newline_to_br }}
+            </div>
+          </details>
+        {%- endif -%}
+
+        {%- if product.metafields.custom.how_to_use != blank -%}
+          <details class="glow-accordion">
+            <summary>
+              How to Use <span class="accordion-icon">+</span>
+            </summary>
+            <div class="accordion-content">
+              {{ product.metafields.custom.how_to_use }}
+            </div>
+          </details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<style>
+  .glow-accordion {
+    border-bottom: 1px solid var(--color-base-text);
+    padding: 1.5rem 0;
+  }
+  .glow-accordion summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-heading-family);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-base-text);
+    cursor: pointer;
+    list-style: none; /* Hides default arrow */
+  }
+  .glow-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+  .glow-accordion .accordion-icon {
+    font-size: 1.5rem;
+    font-weight: 400;
+    transition: transform 0.3s ease;
+  }
+  .glow-accordion[open] .accordion-icon {
+    transform: rotate(45deg); /* Turns + into x */
+  }
+  .glow-accordion .accordion-content {
+    padding-top: 1.5rem;
+    font-family: var(--font-body-family);
+    color: var(--color-base-text);
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Ingredients Accordion",
+  "templates": ["product"],
+  "presets": [
+    {
+      "name": "Ingredients Accordion"
+    }
+  ]
+}
+{% endschema %}

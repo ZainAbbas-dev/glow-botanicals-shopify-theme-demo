@@ -1,0 +1,54 @@
+<div class="ritual-upsell-wrapper" style="padding: 4rem 2rem; border-top: 1px solid rgba(43, 43, 43, 0.1);">
+  <div class="page-width">
+    <h2 class="h2" style="text-align: center; margin-bottom: 3rem;">Complete the Ritual</h2>
+    
+    <product-recommendations class="ritual-grid" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=2">
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+          {%- for recommendation in recommendations.products -%}
+            <div style="max-width: 320px; width: 100%; text-align: center;">
+              <a href="{{ recommendation.url }}" style="text-decoration: none;">
+                <img src="{{ recommendation.featured_image | image_url: width: 600 }}" alt="{{ recommendation.title }}" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; margin-bottom: 1.5rem; border-radius: 2px;">
+                <h3 class="h5" style="margin: 0 0 1rem 0; color: var(--color-base-text);">{{ recommendation.title }}</h3>
+                <span style="display: block; margin-bottom: 1.5rem; color: var(--color-base-text);">{{ recommendation.price | money }}</span>
+                <span class="button" style="width: 100%; display: inline-block; padding: 1rem;">View Product</span>
+              </a>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </product-recommendations>
+  </div>
+</div>
+
+<script>
+  class ProductRecommendations extends HTMLElement {
+    constructor() {
+      super();
+      fetch(this.dataset.url)
+        .then(response => response.text())
+        .then(text => {
+          const html = document.createElement('div');
+          html.innerHTML = text;
+          const recommendations = html.querySelector('product-recommendations');
+          if (recommendations && recommendations.innerHTML.trim().length) {
+            this.innerHTML = recommendations.innerHTML;
+          }
+        })
+        .catch(e => console.error('Error fetching recommendations:', e));
+    }
+  }
+  customElements.define('product-recommendations', ProductRecommendations);
+</script>
+
+{% schema %}
+{
+  "name": "Ritual Upsell",
+  "templates": ["product"],
+  "presets": [
+    {
+      "name": "Ritual Upsell"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,144 @@
+<section class="glow-hero">
+  <div class="glow-hero__content page-width">
+    <p class="glow-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+
+    <h1 class="glow-hero__heading">
+      {{ section.settings.heading }}
+    </h1>
+
+    <div class="glow-hero__text">
+      {{ section.settings.text }}
+    </div>
+
+    <a
+      href="{{ section.settings.button_link }}"
+      class="glow-hero__button"
+    >
+      {{ section.settings.button_label }}
+    </a>
+  </div>
+</section>
+
+<style>
+  .glow-hero {
+    background: linear-gradient(
+      135deg,
+      #f8f5ef 0%,
+      #eef1e9 55%,
+      #dfe7d9 100%
+    );
+    padding: 110px 0 120px;
+    overflow: hidden;
+  }
+
+  .glow-hero__content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .glow-hero__eyebrow {
+    margin: 0 0 18px;
+    color: var(--glow-sage-dark);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .glow-hero__heading {
+    max-width: 850px;
+    margin: 0 auto 24px;
+    color: var(--glow-charcoal);
+    font-size: clamp(4rem, 7vw, 7rem);
+    line-height: 0.98;
+  }
+
+  .glow-hero__text {
+    max-width: 650px;
+    margin: 0 auto 34px;
+    color: var(--glow-muted);
+    font-size: 1.8rem;
+    line-height: 1.6;
+  }
+
+  .glow-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 5.2rem;
+    padding: 0 3.2rem;
+    border-radius: 8px;
+    background: var(--glow-sage-dark);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .glow-hero__button:hover {
+    background: var(--glow-charcoal);
+    transform: translateY(-2px);
+  }
+
+  @media screen and (max-width: 749px) {
+    .glow-hero {
+      padding: 75px 20px 80px;
+    }
+
+    .glow-hero__heading {
+      font-size: clamp(3.4rem, 12vw, 5rem);
+    }
+
+    .glow-hero__text {
+      font-size: 1.6rem;
+    }
+
+    .glow-hero__button {
+      width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Glow Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Clean beauty, thoughtfully made"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Healthy skin starts with simple rituals."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Effective skincare powered by carefully selected ingredients and designed for everyday glow."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop skincare"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Glow Hero"
+    }
+  ]
+}
+{% endschema %}

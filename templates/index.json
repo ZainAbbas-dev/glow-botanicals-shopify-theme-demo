@@ -1,54 +1,60 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "glow_hero": {
+      "type": "glow-hero",
+      "settings": {
+        "eyebrow": "Clean beauty, thoughtfully made",
+        "heading": "Glow Botanicals",
+        "text": "Clinical efficacy meets plant-based purity.",
+        "button_label": "Shop the Ritual",
+        "button_link": "/collections/all"
+      }
+    },
+    "glow_benefits": {
+      "type": "glow-benefits",
+      "settings": {},
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "benefit_1": {
+          "type": "benefit",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "icon": "💧",
+            "title": "Hydration",
+            "text": "Quench dry skin and restore your natural moisture barrier."
           }
         },
-        "button": {
-          "type": "buttons",
+        "benefit_2": {
+          "type": "benefit",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "icon": "✦",
+            "title": "Brightening",
+            "text": "Target dullness and uneven tone for a luminous complexion."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🌿",
+            "title": "Calming",
+            "text": "Soothe redness and protect sensitive skin with gentle botanicals."
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
-      ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
+        "benefit_1",
+        "benefit_2",
+        "benefit_3"
+      ]
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
+        "title": "Shop our bestsellers",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
         "collection": "all",
-        "products_to_show": 8,
+        "products_to_show": 4,
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "full_width": false,
@@ -63,13 +69,47 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 52,
+        "padding_bottom": 52
       }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 52,
+        "padding_bottom": 52
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Join the Ritual"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Receive 10% off your first clinical skincare order.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ]
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "glow_hero",
+    "glow_benefits",
+    "featured_collection",
+    "newsletter"
   ]
 }

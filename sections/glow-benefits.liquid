@@ -1,0 +1,179 @@
+<section class="glow-benefits">
+  <div class="page-width">
+    <div class="glow-benefits__header">
+      <p class="glow-benefits__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="glow-benefits__heading">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="glow-benefits__grid">
+      {% for block in section.blocks %}
+        <article class="glow-benefits__item" {{ block.shopify_attributes }}>
+          <div class="glow-benefits__icon">
+            {{ block.settings.icon }}
+          </div>
+
+          <h3>{{ block.settings.title }}</h3>
+
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .glow-benefits {
+    padding: 90px 0;
+    background: #ffffff;
+  }
+
+  .glow-benefits__header {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+  }
+
+  .glow-benefits__eyebrow {
+    margin: 0 0 12px;
+    color: var(--glow-sage-dark);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .glow-benefits__heading {
+    margin: 0;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+  }
+
+  .glow-benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .glow-benefits__item {
+    padding: 36px 30px;
+    border: 1px solid var(--glow-border);
+    border-radius: var(--glow-radius-md);
+    background: var(--glow-cream);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .glow-benefits__item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glow-shadow-soft);
+  }
+
+  .glow-benefits__icon {
+    margin-bottom: 20px;
+    font-size: 3rem;
+    line-height: 1;
+  }
+
+  .glow-benefits__item h3 {
+    margin: 0 0 12px;
+    font-size: 2rem;
+  }
+
+  .glow-benefits__item p {
+    margin: 0;
+    color: var(--glow-muted);
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+
+  @media screen and (max-width: 749px) {
+    .glow-benefits {
+      padding: 65px 0;
+    }
+
+    .glow-benefits__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .glow-benefits__item {
+      padding: 30px 24px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Glow Benefits",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why your skin will love it"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Simple ingredients. Meaningful benefits."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon",
+          "default": "✦"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Hydration"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Helps skin feel soft, balanced and comfortably hydrated."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Glow Benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "💧",
+            "title": "Deep Hydration",
+            "text": "Helps replenish moisture and leave skin feeling soft and comfortable."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "🌿",
+            "title": "Calm & Balance",
+            "text": "Thoughtfully selected ingredients support a calm, balanced-looking complexion."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "✦",
+            "title": "Natural Glow",
+            "text": "Daily formulas designed to leave skin looking fresh, smooth and luminous."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

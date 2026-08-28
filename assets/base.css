@@ -3635,3 +3635,61 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+
+
+/* =======================================================
+   GLOW BOTANICALS - CUSTOM BRAND OVERRIDES
+   ======================================================= */
+:root {
+  /* Brand Colors */
+  --color-base-background-1: #FAF7F2; /* Warm Ivory */
+  --color-base-text: #2B2B2B; /* Charcoal */
+  --color-base-accent-1: #6B8F71; /* Sage Green */
+  --color-base-accent-2: #C97C5D; /* Warm Terracotta */
+  
+  /* Brand Typography */
+  --font-heading-family: 'Fraunces', serif;
+  --font-body-family: 'Inter', sans-serif;
+}
+
+/* Global Background & Text Enforcements */
+body, .gradient, .color-background-1 {
+  background-color: var(--color-base-background-1) !important;
+  color: var(--color-base-text) !important;
+  font-family: var(--font-body-family);
+}
+
+/* Heading Typography Enforcements */
+h1, h2, h3, h4, h5, h6, 
+.h1, .h2, .h3, .h4, .h5, .h6, 
+.rich-text__heading, .banner__heading {
+  font-family: var(--font-heading-family) !important;
+  color: var(--color-base-text) !important;
+  font-weight: 600;
+}
+
+/* Primary Button Styling */
+.button, .btn, .shopify-payment-button__button--unbranded {
+  background-color: var(--color-base-accent-1) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 4px;
+  font-family: var(--font-body-family);
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.button:hover, .btn:hover {
+  background-color: #55755A !important; /* Darker Sage on hover */
+  transform: translateY(-1px);
+}
+
+/* Badges and Sale Tags */
+.badge, .price__badge-sale {
+  background-color: var(--color-base-accent-2) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-family: var(--font-body-family);
+  font-weight: 500;
+}
