@@ -46,11 +46,6 @@ A highly performant, fully responsive storefront that elevates the brand's clini
 | **Before** |  <img src="screenshots/glow-theme-demo-BEFORE.png" width="200"/> |
 | **After** |  <img src="screenshots/glow-theme-demo-AFTER.png" width="200"/> |
 
-### The Product Page & Custom Liquid Sections
-| State | Desktop View | Mobile View |
-| :--- | :--- | :--- |
-| **Before** | <img src="screenshots/01-product-before-desktop.png" width="400"/> | <img src="screenshots/01-product-before-mobile.png" width="200"/> |
-| **After (Custom Accordion)** | <img src="screenshots/02-product-after-desktop.png" width="400"/> | <img src="screenshots/02-product-after-mobile.png" width="200"/> |
 
 ### Custom "Complete the Ritual" Upsell Block
-<img src="screenshots/02-upsell-closeup.png" width="600"/>
+<img src="screenshots/complete the ritual.png" width="600"/>
